@@ -47,8 +47,8 @@ def reviews_prod(id_prod):
 				WHERE id_product = %s
 				ORDER BY data""", (id_prod,))
 
-# Listar produtos por uma determinada marca
-def produtos_marca(brand):
+# Listar produtos por uma determinada brand
+def produtos_brand(brand):
 	return consultar("""SELECT p.title, p.description, p.price, c.name AS category
 				FROM products p
 				JOIN categorys c ON p.id_category = c.id_category
@@ -56,7 +56,7 @@ def produtos_marca(brand):
 				ORDER BY p.title""", (brand,))
 
 # Listar produtos por uma determinada categoria
-def produtos_categoira(categoria):
+def produtos_categoria(categoria):
 	return consultar("""SELECT p.title, p.description, p.price, b.name AS brand
 				FROM products p
 				JOIN categorys c ON p.id_category = c.id_category

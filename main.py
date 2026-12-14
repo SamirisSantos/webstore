@@ -14,6 +14,7 @@
 #
 # ============================================================
 
+#Importação bibliotecas
 from pathlib import Path
 import os
 

@@ -23,7 +23,7 @@ from mysql.connector import Error as ErroMySQL
 from db.database import consultar
 from utils.config import JSON_EXPORT_PATH
 
-TABELAS = ["categorys", "brands", "procuts", "reviews"]
+TABELAS = ["categorys", "brands", "products", "reviews"]
 
 def converte_dados(valor):
 	#Converte decima e datas

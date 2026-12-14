@@ -25,17 +25,21 @@ def lista_brands():
 def inseri_brand(nome):
 	#Insere uma nova brand, caso nao exista
 	if consultar("SELECT id_brand FROM brands WHERE name = %s", (nome,)):
-		return True, "Essa brand já existe"
+		return False, "Essa brand já existe"
 	
 	executar("INSERT INTO brands (name) VALUES (%s)", (nome,))
 	return True, "Brand cadastrado com sucesso"
 
 def remove_brand(id_brand):
 	#Remove uma brand, se não ha nenhum produto associada
-	if not consultar("SELECTE id_bran FROM brands WHERE id_brand = %s" (id_brand,)):
-		return False, "Brand não encontrado"
-	if consultar("SELECT id FROM products WHERE id_brand = %s" (id_brand,)):
-		return False, "Não foi possivel remover, existe produtos associados"
-	
-	executar("DELET FROM brands WHERE  = %s" (id_brand,))
+	#Verifica se a Brand existe
+	if not consultar("SELECT id_brand FROM brands WHERE id_brand = %s",(id_brand,)):
+		return False, "Brand não encontrada"
+
+	# Verifica se existem produtos associados à Brand
+	if consultar("SELECT id FROM products WHERE id_brand = %s",(id_brand,)):
+		return False, "Não foi possível remover: existem produtos associados"
+
+	# Remove a Brand
+	executar("DELETE FROM brands WHERE id_brand = %s",(id_brand,))
 	return True, "Brand removida com sucesso"

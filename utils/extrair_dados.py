@@ -48,52 +48,76 @@ def formata_data(data_dados):
 	return data.strftime("%Y-%m-%d %H:%M:%S")
 
 def obter_categoria(slug, cache):
-	# Busca o id da categoria, se nao tiver cria 
+	# Busca o id da categoria; se não existir, cria
 	if slug not in cache:
-		linhas = consultar("SELECT id_category FROM categorys WHERE  slug = %s", (slug,))
+		linhas = consultar(
+			"SELECT id_category FROM categorys WHERE slug = %s",
+			(slug,)
+		)
 		if linhas:
 			cache[slug] = linhas[0]["id_category"]
 		else:
 			nome = slug.replace("-", " ").title()
-			cache[slug] = executar("INSERT INTO categorys (slug, name) VALUES (%s, %s)", (slug, nome))
+			cache[slug] = executar(
+				"INSERT INTO categorys (slug, name) VALUES (%s, %s)",
+				(slug, nome)
+			)
 	return cache[slug]
 
 def obter_brand(nome, cache):
-	# Busca o id da brand, se nao tiver cria 
+	 # Busca o id da marca; se não existir, cria
 	if not nome:
 		return None
 	if nome not in cache:
-		linhas = consultar("SELECT id_brand FROM brands WHERE  name = %s", (nome,))
+		linhas = consultar(
+			"SELECT id_brand FROM brands WHERE name = %s",
+			(nome,)
+		)
 		if linhas:
 			cache[nome] = linhas[0]["id_brand"]
 		else:
-			cache[nome] = executar("INSERT INTO categorys (nome, nome) VALUES (%s)", (nome, ))
+			cache[nome] = executar(
+				"INSERT INTO brands (name) VALUES (%s)",
+				(nome,)
+			)
 	return cache[nome]
 
 def extrair_dados():
-	# Extrai os dados da API para o BD
-	# Verifica e retorna que deu sucesso
+	# Extrai os dados da API para a BD
+
 	if verifica_produto():
-		return False, "A base de dados ja tem esse produto"
+		return False, "A base de dados já tem produtos"
+
 	try:
 		produtos = obter_products()
-	except requests.RequestException as erro:
-		return False, "Error ao conectar a API"
-	
+	except requests.RequestException:
+		return False, "Erro ao conectar à API"
+
 	cache_cat = {}
 	cache_brand = {}
-	total_review = 0
-	
+	total_reviews = 0
+
 	try:
 		for produto in produtos:
 			p = filtro_campos(produto)
-			id_cat = obter_categoria(p["category", cache_cat])
+
+			id_cat = obter_categoria(p["category"], cache_cat)
 			id_brand = obter_brand(p["brand"], cache_brand)
-			executar("""INSERT INTO products (id,title, description, price, id_category, id_brand)
-						VALUES (%s, %s, %s, %s, %s, %s)""",
-						(p["id"], p["title"], p["description"], p["price"], id_cat, id_brand),
-					)
-			# Lista de tuplos, o executar insere todos os dados 
+
+			executar(
+				"""INSERT INTO products
+				(id, title, description, price, id_category, id_brand)
+				VALUES (%s, %s, %s, %s, %s, %s)""",
+				(
+					p["id"],
+					p["title"],
+					p["description"],
+					p["price"],
+					id_cat,
+					id_brand
+				)
+			)
+		  # Prepara as reviews para inserção
 			reviews = [
 				(
 					p["id"],
@@ -106,14 +130,18 @@ def extrair_dados():
 				for r in (p["reviews"] or [])
 			]
 			if reviews:
-				executar( """INSERT INTO reviews
-					(id_product, rating, comment, data, name_reviewer, email_reviewer)
+				executar(
+					"""INSERT INTO reviews
+					(id_product, rating, comment, data,
+					name_reviewer, email_reviewer)
 					VALUES (%s, %s, %s, %s, %s, %s)""",
-					reviews,
+					reviews
 				)
 				total_reviews += len(reviews)
 	except ErroMySQL as erro:
+		print(f"Erro MySQL: {erro}")
 		return False, "Erro na base de dados"
-
-	return True, (f"Extração concluída: {len(produtos)} produtos adicionados")
-
+	return True, (
+		f"Extração concluída: {len(produtos)} produtos e "
+		f"{total_reviews} reviews adicionados"
+	)

@@ -16,9 +16,16 @@
 
 import os
 from pathlib import Path
+from dotenv import load_dotenv
 
-# Definicao da raiz do projeto, a partir desse arquivo
+# Carrega as variáveis do ficheiro .env
 BASE_DIR = Path(__file__).resolve().parent.parent
+load_dotenv(BASE_DIR / ".env")
+
+# Testar carregamento do .env
+#print("DB_HOST:", os.getenv("DB_HOST"))
+#print("DB_USER:", os.getenv("DB_USER"))
+#print("DB_PASSWORD carregada:", bool(os.getenv("DB_PASSWORD")))
 
 # Pasta do banco de dados
 DATA_DIR = BASE_DIR / "db"
@@ -35,7 +42,7 @@ JSON_EXPORT_PATH = JSON_DIR / "webstore.json"
 DB_NAME = "Webstore"
 DB_CONFIG = {
 	"host": os.getenv("DB_HOST", "localhost"),
-	"port": int(os.getenv("DB_USER", "3306")),
+	"port": int(os.getenv("DB_PORT", "3306")),
 	"user": os.getenv("DB_USER", "root"),
 	"password": os.getenv("DB_PASSWORD", "")
 }

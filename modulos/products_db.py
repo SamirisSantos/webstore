@@ -21,20 +21,19 @@ from db.database import consultar, executar
 def listar_produto():
 	#lista os produtos
 	return consultar(
-		""" SELECT p.id, p.title, p.description, p.price,
-				c.name AS category, b.name AS brand
-				FROM products p
-				JOIN categorys c ON p.id_category = c.id_category
-				LEFT JOIN brands b ON p.id_brand = b.id_brand
-				ORDER BY p.id
-		""")
+		"""SELECT p.id, p.title, p.description, p.price,
+			c.name AS category, b.name AS brand
+			FROM products p
+			JOIN categorys c ON p.id_category = c.id_category
+			LEFT JOIN brands b ON p.id_brand = b.id_brand
+			ORDER BY p.id""")
 
 def inserir_produto(titulo, descricao, preco, id_cat, id_brand=None):
 	#Insere um novo produto
 	#Verifica se a categoria á esta cadastrada
-	if not consultar(" SELECT id_catery FROM categorys WHERE id_category = %s", (id_cat)):
+	if not consultar(" SELECT id_category FROM categorys WHERE id_category = %s", (id_cat,)):
 		return False, "Categoria não existe"
-	if id_brand is not None and not consultar("SELECT id_brand FROM brands WHERE id_brand = %s", (id_brand)):
+	if id_brand is not None and not consultar("SELECT id_brand FROM brands WHERE id_brand = %s", (id_brand,)):
 		return False, "Brand não existe"
 	
 	# Usa o maior id + 1 do produto, pois ele foi exportado pelo API

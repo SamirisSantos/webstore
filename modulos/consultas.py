@@ -26,7 +26,7 @@ def listagem_prod():
 				c.name AS category, b.name AS brand
 				FROM products p
 				JOIN categorys c ON p.id_category = c.id_category
-				LEFT JOIN brands b ON p.ind_brand = b.id_brand
+				LEFT JOIN brands b ON p.id_brand = b.id_brand
 				ORDER BY p.title""")
 
 # Consulta de todos os dados de um produto
@@ -35,7 +35,7 @@ def verificar_dados_prod(id_prod):
 				c.name AS category, b.name AS brand
 				FROM products p
 				JOIN categorys c ON p.id_category = c.id_category
-				LEFT JOIN brands b ON p.ind_brand = b.id_brand
+				LEFT JOIN brands b ON p.id_brand = b.id_brand
 				WHERE p.id = %s""", (id_prod,))
 	return res[0] if res else None
 
@@ -48,28 +48,38 @@ def reviews_prod(id_prod):
 				ORDER BY data""", (id_prod,))
 
 # Listar produtos por uma determinada brand
-def produtos_brand(brand):
-	return consultar("""SELECT p.title, p.description, p.price, c.name AS category
-				FROM products p
-				JOIN categorys c ON p.id_category = c.id_category
-				WHERE b.name = %s
-				ORDER BY p.title""", (brand,))
+def produtos_brand(nome_brand):
+	return consultar(
+		"""SELECT p.title, p.description, p.price,
+				  c.name AS category,
+				  b.name AS brand
+		FROM products p
+		JOIN categorys c ON p.id_category = c.id_category
+		JOIN brands b ON p.id_brand = b.id_brand
+		WHERE b.name = %s
+		ORDER BY p.title""",
+		(nome_brand,))
 
 # Listar produtos por uma determinada categoria
 def produtos_categoria(categoria):
-	return consultar("""SELECT p.title, p.description, p.price, b.name AS brand
-				FROM products p
-				JOIN categorys c ON p.id_category = c.id_category
-				LEFT JOIN brands b ON p.id_brand = b.id_bran
-				WHERE c.name 0 %s
-				ORDER BY p.title""", (categoria,))
+	return consultar(
+		"""SELECT p.title, p.description, p.price,
+				  c.name AS category,
+				  b.name AS brand
+		   FROM products p
+		   JOIN categorys c ON p.id_category = c.id_category
+		   LEFT JOIN brands b ON p.id_brand = b.id_brand
+		   WHERE c.name = %s
+		   ORDER BY p.title""",
+		(categoria,)
+	)
 
 # Listar todos os produtos cujo preço
 # esteja compreendido num determinado intervalo
 def produtos_preco(preco_min, preco_max):
 	return consultar("""SELECT title, price
 				FROM products
-				WHERE price BETWENN %s AND %s
+				WHERE price BETWEEN %s AND %s
 				ORDER BY price""", (preco_min, preco_max),)
 
 # Listar o nome de todos os produtos e respetivo rating

@@ -3,8 +3,8 @@ __pycache__/
 *.pyc
 
 # Ambientes virtuais
-.venv/
-venv/
+.env/
+env/
 
 # Segredos (caso uses um .env para a password do MySQL)
 .env

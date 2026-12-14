@@ -30,7 +30,7 @@ def lista_reviews():
 
 def inseri_review(id_prod, rating, comentario, nome, email):
 	#Insere uma nova review, caso nao exista
-	if consultar("SELECT id FROM products WHERE id = %s", (id_prod,)):
+	if not consultar("SELECT id FROM products WHERE id = %s", (id_prod,)):
 		return True, "O produto não existe"
 	
 	executar(
@@ -43,8 +43,8 @@ def inseri_review(id_prod, rating, comentario, nome, email):
 
 def remove_review(id_review):
 	#Remove uma review, se não ha nenhum produto associada
-	if not consultar("SELECTE id_bran FROM reviews WHERE id_review = %s" (id_review,)):
+	if not consultar("SELECT id_review FROM reviews WHERE id_review = %s" (id_review,)):
 		return False, "review não encontrado"
 	
-	executar("DELET FROM reviews WHERE  = %s" (id_review,))
+	executar("DELET FROM reviews WHERE id_review = %s" (id_review,))
 	return True, "Review removida com sucesso"

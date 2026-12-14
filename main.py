@@ -17,14 +17,15 @@
 #Importação bibliotecas
 from mysql.connector import Error
 
-from db.database import criar_base_dados
+from db.database import cria_db
 from menus.menus import menu_principal
+from menus.aux_menus import *
 
 
 def main():
 	try:
 		# Cria a base de dados e as tabelas
-		criar_base_dados()
+		cria_db()
 	except Error as erro:
 		print(f"Não foi possível ligar ao MySQL: {erro}")
 		print("Verifique se o servidor está ligado e se a variável DB_PASSWORD está definida.")

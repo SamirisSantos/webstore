@@ -21,7 +21,7 @@ import beaupy
 from utils.exporta_json import exporta_json
 from utils.extrair_dados import extrair_dados
 from utils.validacao import *
-from aux_menus import *
+from menus.aux_menus import *
 
 def escolher(opcoes):
 	"""Mostra uma lista Beaupy e devolve o índice escolhido (None se Esc)."""
@@ -63,9 +63,9 @@ def menu_produtos():
 				if id_categoria is None:
 					print("Inserção cancelada.")
 				else:
-					id_marca = escolhe_brand()
+					id_brand = escolhe_brand()
 					sucesso, msg = inserir_produto(
-						titulo, descricao, preco, id_categoria, id_marca
+						titulo, descricao, preco, id_categoria, id_brand
 					)
 					print(msg)
 			case 3:
@@ -123,15 +123,15 @@ def menu_categorias():
 
 def menu_brand():
 	menu = [
-		"1 - Listar marcas",
-		"2 - Inserir marca",
-		"3 - Remover marca",
+		"1 - Listar Brands",
+		"2 - Inserir Brand",
+		"3 - Remover Brand",
 		"4 - Voltar",
 	]
 	limpar()
 	while True:
 		print()
-		print("GESTÃO - MARCAS")
+		print("GESTÃO - BRANDS")
 		indice = escolher(menu)
 
 		if indice is None:
@@ -141,21 +141,21 @@ def menu_brand():
 
 		match op:
 			case 1:
-				print("Listar marcas")
+				print("Listar brands")
 				ver_registro(lista_brands())
 			case 2:
-				print("Inserir marca")
-				nome = validar_texto("Nome da marca: ", 100)
+				print("Inserir brand")
+				nome = validar_texto("Nome da brand: ", 100)
 				sucesso, msg = inseri_brand(nome)
 				print(msg)
 			case 3:
-				print("Remover marca")
+				print("Remover brand")
 				ver_registro(lista_brands())
-				id_marca = validar_inteiro("ID da marca a remover: ", 1)
+				id_brand = validar_inteiro("ID da brand a remover: ", 1)
 				confirmar(
-					f"Tem a certeza que quer remover a marca {id_marca}?",
+					f"Tem a certeza que quer remover a brand {id_brand}?",
 					remove_brand,
-					id_marca,
+					id_brand,
 				)
 			case 4:
 				break
@@ -209,7 +209,7 @@ def menu_gestao():
 	menu = [
 		"1 - Produtos",
 		"2 - Categorias",
-		"3 - Marcas",
+		"3 - Brands",
 		"4 - Reviews",
 		"5 - Voltar",
 	]
@@ -249,7 +249,7 @@ def menu_consultas():
 		"1 - Listar todos os produtos",
 		"2 - Dados de um produto",
 		"3 - Reviews de um produto",
-		"4 - Produtos por marca",
+		"4 - Produtos por brand",
 		"5 - Produtos por categoria",
 		"6 - Produtos por intervalo de preço",
 		"7 - Produtos e rating",
@@ -284,10 +284,10 @@ def menu_consultas():
 				id_produto = validar_inteiro("ID do produto: ", 1)
 				ver_registro(reviews_prod(id_produto))
 			case 4:
-				print("Produtos por marca")
+				print("Produtos por brand")
 				brand = lista_brands()
 				if brand:
-					print("Escolha a marca:")
+					print("Escolha a brand:")
 					escolha = escolher([m["name"] for m in brand])
 					if escolha is not None:
 						ver_registro(produtos_brand(brand[escolha]["name"]))

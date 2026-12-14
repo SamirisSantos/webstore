@@ -49,36 +49,39 @@ def cria_db():
 		conn.close()
 
 def executar(query, params=None):
-	# Altera dados e grava no banco de dados
+	 # Altera dados e grava na base de dados
+
 	conn = get_connection()
 	cursor = conn.cursor()
+
 	try:
-		#Varios dados: Retorna lista de linhas
 		if isinstance(params, list):
 			cursor.executemany(query, params)
 			res = cursor.rowcount
-		# Um dado, retrona o ultma linha
 		else:
 			cursor.execute(query, params)
 			res = cursor.lastrowid
+
 		conn.commit()
 		return res
+
 	finally:
 		cursor.close()
-		conn.cursor()
+		conn.close()
 
 def consultar(query, params=None):
-	# Faz um consulta no bd 
-	# retorna um dicionario e as linhas do banco
+	# Faz consultas à base de dados
+	# Retorna os registos encontrados
 	conn = get_connection()
 	cursor = conn.cursor(dictionary=True)
+
 	try:
 		cursor.execute(query, params or ())
-		conn.commit()
-		return cursor.lastrowid
+		resultado = cursor.fetchall()
+		return resultado
 	finally:
 		cursor.close()
-		conn.cursor()
+		conn.close()
 
 def verifica_produto():
 	# Verifica so o produto exite na tabela

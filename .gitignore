@@ -1,6 +1,15 @@
-# Base de dados e LOGs
-#data/
-
-# Ficheiros temporários do Python
+# Python
 __pycache__/
 *.pyc
+
+# Ambientes virtuais
+.venv/
+venv/
+
+# Segredos (caso uses um .env para a password do MySQL)
+.env
+
+# Sistema e editor
+.DS_Store
+.vscode/
+.idea/
